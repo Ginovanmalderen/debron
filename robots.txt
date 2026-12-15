@@ -35,4 +35,4 @@ Disallow: /
 User-agent: omgili
 Disallow: /
 
-Sitemap: https://gvbsbudingen.be/sitemap.xml
+Sitemap: https://debron.aurascholen.be/sitemap.xml
