@@ -1,0 +1,73 @@
+/* De Bron BaO – Budingen — schoolspecifiek. Laadt na aura-base.css. */
+:root{ /* eigen accenten, indien nodig */ }
+body{background:var(--wit)}          /* of var(--warmwit) zoals de oudere build */
+
+/* Teamkaarten: lange e-mailadressen mogen afbreken i.p.v. de kaart te verbreden */
+.team__item{min-width:0}
+.team__item a{white-space:normal;overflow-wrap:anywhere;font-weight:600;color:inherit}
+/* Foto bij het verhaal (debron-buiten.webp, 640×480). Tot 14-12-2026 stond hier
+   max-width:340px voor een foto van 340 px breed. Johan tekende daarna een kader van
+   ~512×370 op de pagina: de foto vult nu de volledige rechterkolom van het raster
+   (.split, 1fr 1.1fr), dus op 1440 px ongeveer 590×440. */
+.foto--klein{max-width:100%;aspect-ratio:4/3;justify-self:stretch}
+/* Hero met foto (29-11-2026): de basisgrid met twee kolommen; de foto is staand (4:5),
+   dus de aspect-ratio van de basis (4/3.4) wordt hier overschreven. Doe dit BINNEN een
+   min-width: onder 900 px zet de basis één kolom (.hero-visual krijgt order:-1), en een
+   onvoorwaardelijke regel wint daar vanwege de hogere specificiteit. */
+@media (min-width:901px){
+  .hero--warm .hero-grid{grid-template-columns:1.02fr .98fr}
+  .hero--warm .hero-copy{max-width:34rem}
+  .hero-visual .foto{aspect-ratio:4/5;max-width:520px;justify-self:end;margin-left:auto}
+}
+@media (max-width:900px){
+  .hero-visual .foto{aspect-ratio:4/5;max-width:420px;margin-inline:auto}
+}
+
+/* Rubrieklabel: het merk vóór de rubriek zit sinds 29-11-2026 in aura-base.css
+   (masker op favicon.svg, 13 px). De oudere eigen regel hier (20 px, absoluut pad)
+   is verwijderd zodat alle scholen hetzelfde staan. */
+
+/* Fotoband op onze-school.html: de tweede foto (schilderen-meisje.webp, 1000×1250)
+   is staand en mag NIET bijgesneden worden. De basis zet .fotoband img op height:100%
+   met aspect-ratio 4/3 en object-fit:cover; hier krijgt de staande foto zijn eigen
+   verhouding, en de kolommen staan in de verhouding van de twee beelden (4:3 naast
+   4:5), zodat ze even hoog uitkomen. */
+.fotoband--staand{grid-template-columns:minmax(0,1.667fr) minmax(0,1fr); align-items:start}
+.fotoband--staand figure:nth-child(1) img{height:auto; aspect-ratio:4/3}
+.fotoband--staand figure:nth-child(2) img{height:auto; aspect-ratio:auto; object-fit:contain}
+@media (max-width:760px){
+  .fotoband--staand{grid-template-columns:1fr}
+}
+
+/* Paginakop met foto rechts (schoolvisie.html en praktisch.html, 14-12-2026, Johan): de kop
+   van de basis (.page-head .wrap > .inner) krijgt een tweede kolom voor de foto. De foto
+   houdt haar eigen verhouding (width:100%, height:auto) en krijgt de afgeronde hoeken en
+   schaduw van .foto. */
+/* De decoratieve cirkel van .page-head (::after, radiale gradient rechts) komt achter de
+   foto te liggen als licht wazig vlak; op een paginakop met foto zetten we ze uit
+   (14-12-2026, Johan: "voor de foto zit nog een wit, transparant stuk van een cirkel"). */
+.page-head--foto::after{display:none}
+.page-head--foto .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px);
+  gap:clamp(24px,4vw,56px); align-items:center}
+.page-head--foto .inner{max-width:62ch}
+.page-head__foto{margin:0; border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-md)}
+.page-head__foto img{display:block; width:100%; height:auto}
+@media (max-width:860px){
+  .page-head--foto .wrap{grid-template-columns:1fr}
+  .page-head__foto{max-width:320px}
+}
+
+/* Affiche van het LOP Tienen op de inschrijfpagina (10-12-2026): een portret-.
+   miniatuur die de pdf in een nieuw tabblad opent. Zelfde badge en label als de
+   pdf-tegel op de homepage, maar hier vrijstaand in een split. */
+.affiche{margin:0; max-width:560px; justify-self:end}
+.affiche a{position:relative; display:block; border-radius:var(--r-md); overflow:hidden; background:var(--oranje-50); text-decoration:none}
+.affiche img{display:block; width:100%; height:auto}
+/* badge en label werken ook buiten de fotoband (de regels hierboven zijn op .fotoband gericht) */
+.affiche a{position:relative}
+.affiche .pdf-badge{position:absolute; top:12px; left:12px; padding:.4rem .58rem; border-radius:7px;
+  background:var(--oranje); color:#fff; font-size:.68rem; font-weight:800; letter-spacing:.1em}
+.affiche .pdf-label{position:absolute; left:12px; right:12px; bottom:12px; padding:.5rem .7rem;
+  border-radius:8px; background:rgba(46,11,12,.82); color:#fff; font-size:.78rem; font-weight:600; text-align:center; transition:background .2s}
+.affiche a:hover .pdf-label,.affiche a:focus-visible .pdf-label{background:var(--oranje-600)}
+@media (max-width:860px){.affiche{max-width:100%; justify-self:start}}
