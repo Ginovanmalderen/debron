@@ -72,3 +72,101 @@ body{background:var(--wit)}          /* of var(--warmwit) zoals de oudere build 
 .affiche a:hover .pdf-label,.affiche a:focus-visible .pdf-label{background:var(--oranje-600)}
 @media (max-width:860px){.affiche{max-width:100%; justify-self:start}}
 
+/* Foto onder de dagindeling op praktisch.html (praktisch-141.webp). Stond tot 16-12-2026
+   als inline max-width:640px op de <figure>; de platformbuild stript inline stijlen en
+   zette er geen CSS-regel voor in de plaats, waardoor de foto de volle wrap breed werd
+   (gemeten op 1440: 1184x888 i.p.v. 640x480). Daarom hier via het sectie-id, zodat het
+   werkt ongeacht of de figuur inline stijl meekrijgt. */
+#schooluren figure.foto{max-width:640px; margin-top:clamp(24px,3vw,36px)}
+
+/* Splash: platform-proof kopie. De platformbuild van de live site neemt school.css
+   letterlijk over (md5 gelijk) maar aura-base.css en aura.js uit zijn eigen bron. Daarom
+   staan de .splash-regels hier ook, identiek aan het officiële blok in
+   ~/brand/aura-scholen/web/aura-base.css. In de eigen zip staan ze dubbel (dezelfde regels,
+   geen effect); bij een wijziging op de master hoort dit blok mee te gaan. */
+/* ---------- Splash "nieuwe website" ----------
+   Overlay over de hele pagina. Zichtbaar zolang <html> de klasse .splash-open heeft
+   (gezet door aura.js, blok 6); zonder JS blijft hij onzichtbaar. */
+.splash{
+  position:fixed; inset:0; z-index:300; display:none;
+  background:var(--warmwit); color:var(--bruin);
+  overflow-y:auto; overscroll-behavior:contain;
+  font-size:1rem; line-height:1.5;
+}
+html.splash-open .splash{display:block}
+html.splash-open, html.splash-open body{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  html.splash-open .splash{animation:splash-in .35s ease both}
+}
+@keyframes splash-in{from{opacity:0} to{opacity:1}}
+
+.splash__grid{display:grid; grid-template-columns:52fr 48fr; min-height:100vh; min-height:100dvh}
+
+.splash__inhoud{
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(28px, 4vw, 56px);
+}
+.splash__kolom{width:100%; max-width:640px; margin-inline:auto}
+.splash__logo{display:inline-block}
+.splash__logo img{height:clamp(56px, 5vw, 72px); width:auto; max-width:100%}
+.splash .eyebrow{margin-top:clamp(14px, 2vh, 22px)}
+.splash__titel{
+  margin-top:10px; max-width:13ch;
+  font-size:clamp(2.1rem, 4vw, 3.5rem); line-height:1.07; letter-spacing:-.02em;
+  color:var(--bruin); text-wrap:balance;
+}
+.splash__titel:focus{outline:none}
+.splash__lead{margin-top:14px; max-width:46ch; font-size:clamp(1rem, 1.2vw, 1.1rem); line-height:1.6}
+
+.splash__links{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px 10px;
+  margin-top:clamp(16px, 2.6vh, 26px);
+}
+.splash__links a{
+  display:grid; grid-template-columns:44px 1fr; align-items:center; gap:0 14px;
+  padding:8px 10px; border:1px solid transparent; border-radius:var(--r-md);
+  transition:background-color .18s ease, border-color .18s ease;
+}
+.splash__links a:hover{background:#fff; border-color:var(--oranje-200)}
+.splash__ico{
+  grid-row:1 / span 2; width:44px; height:44px;
+  display:grid; place-items:center; border-radius:8px;
+  background:var(--oranje-50); color:var(--oranje-600);
+}
+.splash__ico svg{width:24px; height:24px}
+.splash__links b{align-self:end; font-size:.98rem; font-weight:700; line-height:1.25}
+.splash__links small{align-self:start; font-size:.8rem; line-height:1.35; color:var(--bruin-60)}
+
+.splash .btn-row{margin-top:clamp(16px, 2.6vh, 26px)}
+.splash__voet{margin-top:clamp(14px, 2.4vh, 22px); font-size:.82rem; line-height:1.5; color:var(--bruin-60)}
+
+.splash__beeld{position:relative; margin:0; min-height:100%}
+.splash__beeld > img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 30%;
+}
+.splash__kaart{
+  position:absolute; left:clamp(16px, 2.4vw, 32px); bottom:clamp(16px, 2.4vw, 32px);
+  padding:14px 20px; background:#fff; border-radius:var(--r-md); box-shadow:var(--shadow-md);
+  font-size:1.05rem; font-weight:700; letter-spacing:.02em; text-transform:uppercase; line-height:1.3;
+}
+
+.splash__dicht{
+  position:fixed; top:clamp(12px, 2vw, 24px); right:clamp(12px, 2vw, 24px); z-index:2;
+  width:44px; height:44px; padding:0; display:grid; place-items:center;
+  background:#fff; border:1px solid var(--bruin-12); border-radius:var(--r-md);
+  color:var(--bruin); cursor:pointer;
+  transition:box-shadow .18s ease, border-color .18s ease;
+}
+.splash__dicht:hover{border-color:var(--bruin); box-shadow:var(--shadow-sm)}
+.splash__dicht svg{width:22px; height:22px}
+
+@media (max-width:900px){
+  .splash__grid{grid-template-columns:1fr; min-height:0}
+  .splash__beeld{order:-1; min-height:0; width:100%; aspect-ratio:16/9; max-height:260px}
+  .splash__inhoud{justify-content:flex-start}
+  .splash__links{grid-template-columns:1fr; gap:4px; margin-top:20px}
+  .splash__links a{padding:6px 8px}
+  .splash__titel{max-width:none}
+  .splash__kaart{padding:10px 14px; font-size:.95rem}
+}
