@@ -71,3 +71,10 @@ body{background:var(--wit)}          /* of var(--warmwit) zoals de oudere build 
   border-radius:8px; background:rgba(46,11,12,.82); color:#fff; font-size:.78rem; font-weight:600; text-align:center; transition:background .2s}
 .affiche a:hover .pdf-label,.affiche a:focus-visible .pdf-label{background:var(--oranje-600)}
 @media (max-width:860px){.affiche{max-width:100%; justify-self:start}}
+
+/* Voorblad-miniatuur in de documentkaarten (16-12-2026, Johan, zoals Sint-Leonardus):
+   de eerste pagina van de pdf (gerenderd met pypdfium2, 200 px breed) in plaats van
+   het PDF-badge, want het voorblad toont zelf welk document het is. */
+.doc-preview{flex:none; width:64px; border-radius:4px; overflow:hidden; background:#fff;
+  border:1px solid var(--bruin-12); box-shadow:0 1px 4px rgba(46,11,12,.14)}
+.doc-preview img{display:block; width:100%; height:auto}
