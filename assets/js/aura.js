@@ -156,4 +156,75 @@
       try { window.location.href = url; } catch (e) { /* de knop hierboven vangt dit op */ }
     });
   });
+
+  /* ---------- 6. Splash "nieuwe website" ----------
+     Eén keer per sessie (sessionStorage, geen cookies). Zonder #splash gebeurt er niets. */
+  (function () {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+
+    var KEY = 'aura-splash-de-bron';
+    var root = document.documentElement;
+    var titel = document.getElementById('splash-titel');
+
+    var gezien = function () {
+      try { return !!window.sessionStorage.getItem(KEY); } catch (err) { return false; }
+    };
+    var onthoud = function () {
+      try { window.sessionStorage.setItem(KEY, '1'); } catch (err) { /* privémodus: dan maar elke keer */ }
+    };
+    var isOpen = function () { return root.classList.contains('splash-open'); };
+
+    var sluit = function () {
+      onthoud();
+      root.classList.remove('splash-open');
+      var h1 = document.querySelector('main h1');
+      if (h1) {
+        if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+        h1.focus();
+      }
+    };
+
+    var zelfdePagina = function (a) {
+      var kaal = function (p) { return p.replace(/index\.html$/, ''); };
+      return a.origin === window.location.origin && kaal(a.pathname) === kaal(window.location.pathname);
+    };
+
+    if (gezien()) return;
+
+    root.classList.add('splash-open');
+    if (titel) titel.focus();
+
+    splash.addEventListener('click', function (e) {
+      var sluiter = e.target.closest('[data-splash-sluit]');
+      var link = e.target.closest('a');
+      if (sluiter) {
+        if (link && !zelfdePagina(link)) { onthoud(); return; }
+        e.preventDefault();
+        sluit();
+      } else if (link) {
+        onthoud();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { sluit(); return; }
+      if (e.key !== 'Tab') return;
+      var focusbaar = splash.querySelectorAll('a[href], button:not([disabled])');
+      if (!focusbaar.length) return;
+      var eerste = focusbaar[0];
+      var laatste = focusbaar[focusbaar.length - 1];
+      if (!splash.contains(document.activeElement)) {
+        e.preventDefault();
+        eerste.focus();
+      } else if (e.shiftKey && (document.activeElement === eerste || document.activeElement === titel)) {
+        e.preventDefault();
+        laatste.focus();
+      } else if (!e.shiftKey && document.activeElement === laatste) {
+        e.preventDefault();
+        eerste.focus();
+      }
+    });
+  })();
 })();

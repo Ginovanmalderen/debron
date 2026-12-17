@@ -14,6 +14,7 @@
      tekst    .eyebrow .kicker .lead .prose .section-head .h2 .h2--xl .muted
      knoppen  .btn--primair/--secundair/--wit/--ghost-wit .btn-row .link-arrow
      blokken  .card .cards .pillar .info(--warm/--oranje/--paars) .docs .doc
+              .doc-preview
               .quick .locaties .locatie .fotoband .steps .team .facts
               .cal .cal-card .cal-rows .timeline .tabs/.tabpanel .acc .map
               .contact-cards .contact-card .cta (kaart) .cta--band (band)
@@ -461,16 +462,17 @@ a[href^="mailto:"].nu{white-space:normal;overflow-wrap:break-word}
 /* Geen decoratieve cirkels: die staan niet in het brandbook. In plaats daarvan
    het beeldmerk van de groep (balk met keep + bol, hetzelfde figuur als het
    favicon) boven de slogan. Het merk komt uit het officiële compacte logo,
-   vrijgezet als silhouet en als masker gebruikt, zodat het de kleur van de
-   tekst aanneemt (bruin op oranje-300) en niet als los logo op een gekleurde
-   achtergrond leest. */
+   vrijgezet als silhouet en als masker gebruikt. Het neemt de kleur van de
+   tekst over (currentColor): wit op de oranje band, bruin op oranje-300 — een
+   vaste bruine vulling viel op de donkere oranjeband weg en moest van Johan wit
+   (15-12-2026). */
 .band .slogan{margin-top:1.5rem; font-size:clamp(1.05rem, 1.8vw, 1.35rem); font-weight:800; letter-spacing:.02em}
 .band .slogan::before{
   content:""; display:block; flex:0 0 100%;
   width:clamp(44px, 4vw, 60px); height:clamp(44px, 4vw, 60px);
-  margin-bottom:.85rem; background:var(--bruin);
-  -webkit-mask:url("../img/aura-merk.png") no-repeat left center/contain;
-  mask:url("../img/aura-merk.png") no-repeat left center/contain;
+  margin-bottom:.85rem; background:currentColor;
+  -webkit-mask:url(../img/aura-merk.png) no-repeat left center/contain;
+  mask:url(../img/aura-merk.png) no-repeat left center/contain;
 }
 @media (max-width:860px){.band .inner{grid-template-columns:1fr; gap:22px}}
 /* De quote-band op de primaire kleur: 88 % wit haalt de contrastnorm niet op
@@ -876,6 +878,10 @@ table.data td strong{font-weight:700}
 .doc-arrow{margin-left:auto;color:var(--oranje);flex:none}
 .doc-arrow svg{width:18px;height:18px}
 .doc-icon{display:grid;place-items:center;flex:none;width:38px;height:44px;border-radius:6px;border:1.5px solid var(--bruin-12);font-size:.6rem;font-weight:800;letter-spacing:.04em;color:var(--bruin-80);background:#fff}
+/* Voorblad-miniatuur (eerste pagina van de pdf) in de plaats van het PDF-badge; de img is
+   200 px breed gerenderd (pypdfium2) en wordt hier op 64 px getoond. */
+.doc-preview{flex:none;width:64px;border-radius:4px;overflow:hidden;background:#fff;border:1px solid var(--bruin-12);box-shadow:0 1px 4px rgba(46,11,12,.14)}
+.doc-preview img{display:block;width:100%;height:auto}
 
 /* ---------- Utils ---------- */
 .nu{white-space:nowrap}
@@ -988,13 +994,13 @@ h4{font-size:1.05rem}
 .section--scheur::before{
   content:""; position:absolute; left:0; right:0; bottom:100%; height:var(--scheur-h);
   background:inherit; pointer-events:none;
-  -webkit-mask:url("../img/scheur-boven.svg") no-repeat 0 0/100% 100%;
-  mask:url("../img/scheur-boven.svg") no-repeat 0 0/100% 100%;
+  -webkit-mask:url(../img/scheur-boven.svg) no-repeat 0 0/100% 100%;
+  mask:url(../img/scheur-boven.svg) no-repeat 0 0/100% 100%;
 }
 
 .section--scheur-masker{
-  -webkit-mask-image:url("../img/scheur-boven.svg"), linear-gradient(#000,#000);
-  mask-image:url("../img/scheur-boven.svg"), linear-gradient(#000,#000);
+  -webkit-mask-image:url(../img/scheur-boven.svg), linear-gradient(#000,#000);
+  mask-image:url(../img/scheur-boven.svg), linear-gradient(#000,#000);
   -webkit-mask-repeat:repeat-x, no-repeat; mask-repeat:repeat-x, no-repeat;
   -webkit-mask-size:1440px var(--scheur-h), 100% calc(100% - var(--scheur-h));
   mask-size:1440px var(--scheur-h), 100% calc(100% - var(--scheur-h));
@@ -1003,8 +1009,8 @@ h4{font-size:1.05rem}
 
 /* Foto die onderaan in de volgende sectie uitrachelt */
 .foto--scheur{
-  -webkit-mask-image:url("../img/scheur-onder.svg"), linear-gradient(#000,#000);
-  mask-image:url("../img/scheur-onder.svg"), linear-gradient(#000,#000);
+  -webkit-mask-image:url(../img/scheur-onder.svg), linear-gradient(#000,#000);
+  mask-image:url(../img/scheur-onder.svg), linear-gradient(#000,#000);
   -webkit-mask-repeat:no-repeat, no-repeat; mask-repeat:no-repeat, no-repeat;
   -webkit-mask-size:100% var(--scheur-h), 100% calc(100% - var(--scheur-h));
   mask-size:100% var(--scheur-h), 100% calc(100% - var(--scheur-h));
@@ -1081,3 +1087,94 @@ main [id]{scroll-margin-top:180px}
     font-size:clamp(.8rem,0.2vw + .74rem,.88rem);
   }
 }
+
+/* ==========================================================================
+   Splash "nieuwe website" (16-12-2026, De Bron BaO – Budingen) — nieuw, additief
+   ========================================================================== */
+/* ---------- Splash "nieuwe website" ----------
+   Overlay over de hele pagina. Zichtbaar zolang <html> de klasse .splash-open heeft
+   (gezet door aura.js, blok 6); zonder JS blijft hij onzichtbaar. */
+.splash{
+  position:fixed; inset:0; z-index:300; display:none;
+  background:var(--warmwit); color:var(--bruin);
+  overflow-y:auto; overscroll-behavior:contain;
+  font-size:1rem; line-height:1.5;
+}
+html.splash-open .splash{display:block}
+html.splash-open, html.splash-open body{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  html.splash-open .splash{animation:splash-in .35s ease both}
+}
+@keyframes splash-in{from{opacity:0} to{opacity:1}}
+
+.splash__grid{display:grid; grid-template-columns:52fr 48fr; min-height:100vh; min-height:100dvh}
+
+.splash__inhoud{
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(28px, 4vw, 56px);
+}
+.splash__kolom{width:100%; max-width:640px; margin-inline:auto}
+.splash__logo{display:inline-block}
+.splash__logo img{height:clamp(56px, 5vw, 72px); width:auto; max-width:100%}
+.splash .eyebrow{margin-top:clamp(14px, 2vh, 22px)}
+.splash__titel{
+  margin-top:10px; max-width:13ch;
+  font-size:clamp(2.1rem, 4vw, 3.5rem); line-height:1.07; letter-spacing:-.02em;
+  color:var(--bruin); text-wrap:balance;
+}
+.splash__titel:focus{outline:none}
+.splash__lead{margin-top:14px; max-width:46ch; font-size:clamp(1rem, 1.2vw, 1.1rem); line-height:1.6}
+
+.splash__links{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px 10px;
+  margin-top:clamp(16px, 2.6vh, 26px);
+}
+.splash__links a{
+  display:grid; grid-template-columns:44px 1fr; align-items:center; gap:0 14px;
+  padding:8px 10px; border:1px solid transparent; border-radius:var(--r-md);
+  transition:background-color .18s ease, border-color .18s ease;
+}
+.splash__links a:hover{background:#fff; border-color:var(--oranje-200)}
+.splash__ico{
+  grid-row:1 / span 2; width:44px; height:44px;
+  display:grid; place-items:center; border-radius:8px;
+  background:var(--oranje-50); color:var(--oranje-600);
+}
+.splash__ico svg{width:24px; height:24px}
+.splash__links b{align-self:end; font-size:.98rem; font-weight:700; line-height:1.25}
+.splash__links small{align-self:start; font-size:.8rem; line-height:1.35; color:var(--bruin-60)}
+
+.splash .btn-row{margin-top:clamp(16px, 2.6vh, 26px)}
+.splash__voet{margin-top:clamp(14px, 2.4vh, 22px); font-size:.82rem; line-height:1.5; color:var(--bruin-60)}
+
+.splash__beeld{position:relative; margin:0; min-height:100%}
+.splash__beeld > img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 30%;
+}
+.splash__kaart{
+  position:absolute; left:clamp(16px, 2.4vw, 32px); bottom:clamp(16px, 2.4vw, 32px);
+  padding:14px 20px; background:#fff; border-radius:var(--r-md); box-shadow:var(--shadow-md);
+  font-size:1.05rem; font-weight:700; letter-spacing:.02em; text-transform:uppercase; line-height:1.3;
+}
+
+.splash__dicht{
+  position:fixed; top:clamp(12px, 2vw, 24px); right:clamp(12px, 2vw, 24px); z-index:2;
+  width:44px; height:44px; padding:0; display:grid; place-items:center;
+  background:#fff; border:1px solid var(--bruin-12); border-radius:var(--r-md);
+  color:var(--bruin); cursor:pointer;
+  transition:box-shadow .18s ease, border-color .18s ease;
+}
+.splash__dicht:hover{border-color:var(--bruin); box-shadow:var(--shadow-sm)}
+.splash__dicht svg{width:22px; height:22px}
+
+@media (max-width:900px){
+  .splash__grid{grid-template-columns:1fr; min-height:0}
+  .splash__beeld{order:-1; min-height:0; width:100%; aspect-ratio:16/9; max-height:260px}
+  .splash__inhoud{justify-content:flex-start}
+  .splash__links{grid-template-columns:1fr; gap:4px; margin-top:20px}
+  .splash__links a{padding:6px 8px}
+  .splash__titel{max-width:none}
+  .splash__kaart{padding:10px 14px; font-size:.95rem}
+}
+
